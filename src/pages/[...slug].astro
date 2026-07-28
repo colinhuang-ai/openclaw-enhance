@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import CourseLayout from '../layouts/CourseLayout.astro';
+import { flatItems, findBySlug, TYPE_META } from '../data/syllabus';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const meta = findBySlug(entry.id);
+const all = flatItems();
+const idx = all.findIndex((i) => i.slug === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+
+const typeLabel = meta ? TYPE_META[meta.type].label : 'Bài học';
+const isNew = meta?.source === 'MỚI';
+---
+<CourseLayout title={entry.data.title} current={entry.id}>
+  <div class="container">
+    {meta && (
+      <div class="crumbs">
+        <a href="/">Khóa học</a> &nbsp;›&nbsp; Week {meta.session.id} &nbsp;›&nbsp; Module {meta.unit.id} {meta.unit.title}
+      </div>
+    )}
+
+    <div class="badges">
+      <span class="badge badge-type">{typeLabel}</span>
+      {meta?.duration && <span class="badge badge-dur">⏱ {meta.duration}</span>}
+      {meta?.source && meta.source !== '' && (
+        <span class={`badge ${isNew ? 'badge-new' : 'badge-src'}`}>{meta.source}</span>
+      )}
+    </div>
+
+    <h1 class="lesson-title">{entry.data.title}</h1>
+    {entry.data.summary && <p class="lesson-summary">{entry.data.summary}</p>}
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <nav class="pager">
+      {prev
+        ? <a href={`/${prev.slug}/`}><div class="dir">← Trước</div><div class="ttl">{prev.title}</div></a>
+        : <div class="spacer"></div>}
+      {next
+        ? <a class="next" href={`/${next.slug}/`}><div class="dir">Tiếp →</div><div class="ttl">{next.title}</div></a>
+        : <div class="spacer"></div>}
+    </nav>
+  </div>
+</CourseLayout>

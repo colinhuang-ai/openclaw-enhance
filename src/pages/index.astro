@@ -1,0 +1,49 @@
+---
+import CourseLayout from '../layouts/CourseLayout.astro';
+import { sessions, RED_THREADS } from '../data/syllabus';
+const READY = new Set([1]); // session đã biên soạn xong
+---
+<CourseLayout title="Tổng quan">
+  <div class="hero">
+    <h1>Brain Engineer</h1>
+    <p class="axis-line">Mindset (tại sao) → Skillset (thiết kế) → Toolset (vận hành)</p>
+    <p class="lead">
+      Một khóa học biến bạn từ người "dùng AI" thành người <b>thiết kế và vận hành đội AI Agent</b>.
+      Mỗi Week mở bằng một câu hỏi tư duy và kết bằng một sản phẩm chạy được. Toàn khóa được neo vào
+      <b>một dự án cá nhân</b>: đề bài công bố ngay Week 1, mọi lab là một mảnh ghép.
+    </p>
+
+    <div class="thread-box">
+      <h3>Sợi chỉ đỏ chạy qua cả 5 Week</h3>
+      <ol>
+        {RED_THREADS.map((t) => <li>{t}</li>)}
+      </ol>
+    </div>
+
+    {sessions.map((s) => (
+      <div class="session-card">
+        <div class="axis">{s.axis}</div>
+        <h2>
+          Week {s.id} — {s.title}
+          {READY.has(s.id)
+            ? <span class="status-tag">Đã biên soạn</span>
+            : <span class="status-tag soon">Sắp có</span>}
+        </h2>
+        <p class="sub">{s.subtitle}</p>
+        {s.units.map((u) => (
+          <div class="unit-row"><b>Module {u.id}</b> — {u.title} <span style="color:var(--ink-faint)">({u.items.length} item)</span></div>
+        ))}
+        {READY.has(s.id) && (
+          <p style="margin-top:14px">
+            <a href={`/${s.units[0].items[0].slug}/`}>Bắt đầu Week {s.id} →</a>
+          </p>
+        )}
+      </div>
+    ))}
+
+    <p style="color:var(--ink-faint); font-size:13.5px; margin-top:30px">
+      Ký hiệu nguồn: U1/U2/U4 = các khóa Udemy gốc · <b>MỚI</b> = item tự biên soạn ·
+      <b>SỬA</b> = sửa đề · <b>CHUYỂN</b> = đổi vị trí. Link video sẽ được nhúng sau.
+    </p>
+  </div>
+</CourseLayout>

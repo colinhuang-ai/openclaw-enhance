@@ -1,0 +1,34 @@
+---
+import { sessions, TYPE_META } from '../data/syllabus';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav>
+  <a class="brand" href="/">BRAIN ENGINEER
+    <small>Tư duy, quy trình & triển khai AI Agent (OpenClaw)</small>
+  </a>
+  {sessions.map((s) => (
+    <div class="nav-session">
+      <p class="s-head">Week {s.id} · {s.axis}</p>
+      {s.units.map((u) => (
+        <div>
+          <div class="nav-unit-title">Module {u.id} — {u.title}</div>
+          <ul class="nav-list">
+            {u.items.map((it) => (
+              <li>
+                <a
+                  class={`nav-link${it.slug === current ? ' active' : ''}`}
+                  href={`/${it.slug}/`}
+                >
+                  <span class="ic">{TYPE_META[it.type].icon}</span>
+                  <span>{it.title}</span>
+                  {it.duration && <span class="dur">{it.duration}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ))}
+</nav>

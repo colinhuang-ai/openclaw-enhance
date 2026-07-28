@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+interface Props { title: string; current?: string }
+const { title, current } = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · BRAIN ENGINEER</title>
+    <meta name="description" content="Khóa học Brain Engineer — tư duy, quy trình và triển khai AI Agent với OpenClaw." />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <details class="sidebar-wrap" open>
+          <summary style="display:none">Mục lục</summary>
+          <Sidebar current={current} />
+        </details>
+      </aside>
+      <main class="content">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
