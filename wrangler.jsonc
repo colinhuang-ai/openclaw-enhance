@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "brain-engineer-course",
+  "name": "openclaw-enhance",
   "compatibility_date": "2026-07-28",
   // Site tĩnh: không có Worker script (main), chỉ phục vụ file build trong ./dist.
   // Cloudflare Workers Builds chạy `npm run build` rồi `wrangler deploy` — assets lấy từ đây.
