@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brain-engineer-course",
+  "compatibility_date": "2026-07-28",
+  // Site tĩnh: không có Worker script (main), chỉ phục vụ file build trong ./dist.
+  // Cloudflare Workers Builds chạy `npm run build` rồi `wrangler deploy` — assets lấy từ đây.
+  "assets": {
+    "directory": "./dist",
+    // /s1-lab-1/ -> s1-lab-1/index.html (Astro build ra dạng thư mục)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
